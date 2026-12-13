@@ -207,15 +207,36 @@ endif()
 
 if(BUILD_BENCHMARK)
   add_executable(Sender test/benchmark/Sender.cpp)
-  ament_target_dependencies(Sender ${THIS_PACKAGE_INCLUDE_DEPENDS})
+  target_link_libraries(Sender
+    rclcpp::rclcpp
+    rclcpp_action::rclcpp_action
+    ${std_msgs_TARGETS}
+    ${geometry_msgs_TARGETS}
+    ${std_srvs_TARGETS}
+    ament_index_cpp::ament_index_cpp
+    SQLite::SQLite3)
   target_link_libraries(Sender soar_ros)
 
   add_executable(Receiver test/benchmark/Receiver.cpp)
-  ament_target_dependencies(Receiver ${THIS_PACKAGE_INCLUDE_DEPENDS})
+  target_link_libraries(Receiver
+    rclcpp::rclcpp
+    rclcpp_action::rclcpp_action
+    ${std_msgs_TARGETS}
+    ${geometry_msgs_TARGETS}
+    ${std_srvs_TARGETS}
+    ament_index_cpp::ament_index_cpp
+    SQLite::SQLite3)
   target_link_libraries(Receiver soar_ros)
 
   add_executable(System test/benchmark/System.cpp)
-  ament_target_dependencies(System ${THIS_PACKAGE_INCLUDE_DEPENDS})
+  target_link_libraries(System
+    rclcpp::rclcpp
+    rclcpp_action::rclcpp_action
+    ${std_msgs_TARGETS}
+    ${geometry_msgs_TARGETS}
+    ${std_srvs_TARGETS}
+    ament_index_cpp::ament_index_cpp
+    SQLite::SQLite3)
   target_link_libraries(System soar_ros)
 
   install(TARGETS Sender Receiver System
