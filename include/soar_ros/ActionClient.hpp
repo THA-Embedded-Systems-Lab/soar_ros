@@ -191,7 +191,10 @@ private:
   // a goal is outstanding, so an idle client barely costs anything.
   void run()
   {
-    while (isRunning.load()) {
+    // rclcpp::ok(): stop spinning once the context shuts down, before the
+    // destructor runs; spinning into DDS teardown crashed at exit on Jazzy
+    // (SIGSEGV).
+    while (isRunning.load() && rclcpp::ok()) {
       m_exec.spin_some(std::chrono::milliseconds(20));
       if (rclcpp::ok()) {
         handleCancel();
